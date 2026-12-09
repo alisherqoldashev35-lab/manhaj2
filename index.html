@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sahro karvoni · Al-Manhaj A2</title>
+<meta name="claude:search" content="Arabic vocabulary learning game for Uzbek speakers. A desert caravan map with 12 cities, one per unit of a textbook. Mark words as learned, practise with matching, letter-building and true or false drills, then pass a timed exam to unlock the next city. Similar to a level-based language game.">
+<style>
+:root{--bg:#f1dfb4;--bg2:#e6c47e;--card:#fff7e3;--tx:#3a2814;--mut:#7d6a4c;--pri:#b5601b;--ok:#1e9e5a;--okbg:#d3f2df;--bad:#d7263d;--badbg:#fbdadf;--bd:#dcc590;--line:#b99552;--d1:#d6a455;--d2:#e2b86f;--d3:#ebc98a;--sand:#c08a3c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1d12;--bg2:#40291a;--card:#3a2a1b;--tx:#f6e9cf;--mut:#c4ad85;--pri:#f0a04b;--ok:#46d28a;--okbg:#17382a;--bad:#ff6b7f;--badbg:#42202a;--bd:#5a4128;--line:#8a6a3a;--d1:#4a2f1a;--d2:#58391f;--d3:#674427;--sand:#e0b676;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a1d12;--bg2:#40291a;--card:#3a2a1b;--tx:#f6e9cf;--mut:#c4ad85;--pri:#f0a04b;--ok:#46d28a;--okbg:#17382a;--bad:#ff6b7f;--badbg:#42202a;--bd:#5a4128;--line:#8a6a3a;--d1:#4a2f1a;--d2:#58391f;--d3:#674427;--sand:#e0b676;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(var(--bg),var(--bg2));color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:520px;margin:0 auto;padding:14px 14px 110px}
+h1{font-size:20px;margin:2px 0}.sub{color:var(--mut);font-size:13px}
+.ar{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;direction:rtl;font-size:26px;line-height:1.5}
+button{font:inherit;cursor:pointer;color:var(--tx)}
+.hide{display:none!important}
+.coin{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--pri);white-space:nowrap}
+.row{display:flex;gap:8px;align-items:center}
+.ico{border:1px solid var(--bd);background:var(--card);border-radius:50%;width:40px;height:40px;flex:none}
+.big{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--pri);color:#fff;border:0;border-radius:14px;padding:14px;font-weight:700;margin-top:8px}
+.big.alt{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.cta{z-index:3;position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg2) 30%)}
+.cta .big{max-width:492px;margin:0 auto}
+.sun{position:absolute;right:4px;top:env(safe-area-inset-top,0px);width:112px;height:112px;z-index:0;pointer-events:none}
+.rays{transform-origin:50px 50px;animation:spin 70s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.dunes{position:fixed;left:0;right:0;bottom:0;width:100%;height:150px;z-index:0;pointer-events:none}
+.d1{fill:var(--d1)}.d2{fill:var(--d2)}.d3{fill:var(--d3)}
+.wind{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.wind i{position:absolute;left:-12px;border-radius:50%;background:var(--sand);opacity:0;animation:blow linear infinite}
+@keyframes blow{0%{transform:translate(0,0);opacity:0}12%{opacity:.75}88%{opacity:.5}100%{transform:translate(112vw,var(--dy));opacity:0}}
+.wind b{position:absolute;left:-90px;height:2px;width:70px;background:linear-gradient(90deg,transparent,var(--sand),transparent);opacity:.5;animation:streak linear infinite}
+@keyframes streak{to{transform:translateX(135vw)}}
+@media (prefers-reduced-motion:reduce){.wind i,.wind b,.rays{animation:none}}
+main{position:relative;z-index:1}
+.kb.y{color:var(--ok)}.kb.n{color:var(--bad)}.kb{display:flex;align-items:center;justify-content:center}
+.city span{line-height:0}
+#mp{position:relative;margin-top:14px}
+#mp::before{content:"";position:absolute;left:50%;top:10px;bottom:10px;border-left:4px dashed var(--line)}
+.stop{position:relative;display:flex;align-items:center;gap:12px;margin:14px 0;padding-left:10%}
+.stop.r{flex-direction:row-reverse;padding-left:0;padding-right:10%;text-align:right}
+.city{position:relative;width:68px;height:68px;border-radius:50%;border:4px solid var(--line);background:var(--card);font-size:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;flex:none}
+.city b{font-size:12px;margin-top:2px}
+.city.cur{border-color:var(--pri);box-shadow:0 0 0 6px rgba(181,96,27,.25)}
+.city.done{border-color:var(--ok);background:var(--okbg)}
+.city.lock{opacity:.5;cursor:default}
+.camel{position:absolute;top:-14px;right:-12px;color:#e0aa3e;line-height:0;background:var(--card);border-radius:50%;padding:3px;border:2px solid #e0aa3e;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.nm{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px 10px}
+.nm .ar{font-size:20px}.nm small{color:var(--mut);display:block}
+.li{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 10px;margin-bottom:7px}
+.li .t{flex:1;cursor:pointer}.li .ar{font-size:22px}
+.li .u{color:var(--mut);font-size:14px}
+.kb{border:2px solid var(--bd);background:var(--bg);border-radius:10px;width:42px;height:42px;font-size:18px}
+.kb.on.y{background:var(--okbg);border-color:var(--ok)}.kb.on.n{background:var(--badbg);border-color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;text-align:center;margin:12px 0}
+.bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);width:100%}
+.opt,.mb{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--bd);border-radius:12px;padding:13px;margin-bottom:8px}
+.ok{background:var(--okbg)!important;border-color:var(--ok)!important}
+.bad{background:var(--badbg)!important;border-color:var(--bad)!important;animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mb{text-align:center}.mb.ar{font-size:22px;text-align:center}.mb.sel{border-color:var(--pri)}.mb[disabled]{opacity:.6}
+.slot{min-height:60px;border:2px dashed var(--line);border-radius:12px;padding:8px;font-size:30px;margin:10px 0}
+.ltr{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:rtl}
+.lt{min-width:46px;height:50px;border:2px solid var(--bd);background:var(--card);border-radius:10px;font-family:"Amiri","Noto Naskh Arabic",serif;font-size:26px}
+.lt[disabled]{opacity:.25}
+.big2{font-size:56px;font-weight:800;color:var(--pri)}
+</style></head>
+<body><svg class="sun" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="sg"><stop offset="0" stop-color="#fff3b0"/><stop offset=".55" stop-color="#ffc94d"/><stop offset="1" stop-color="#ef8f2c"/></radialGradient><radialGradient id="gl"><stop offset="0" stop-color="#ffd36b" stop-opacity=".6"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="49" fill="url(#gl)"/><g class="rays" id="rays" stroke="#f0a43a" stroke-width="2.4" stroke-linecap="round"></g><circle cx="50" cy="50" r="17" fill="url(#sg)"/></svg>
+<svg class="dunes" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true"><path class="d3" d="M0 80Q70 38 150 70T290 60T400 72V150H0z"/><path class="d2" d="M0 102Q90 64 190 96T400 88V150H0z"/><path class="d1" d="M0 124Q110 96 220 118T400 110V150H0z"/></svg>
+<div class="wind" id="wd"></div><main>
+<div id="map"><h1><i data-i="moon" data-s="24" style="color:var(--pri);font-style:normal"></i> Sahro karvoni <span class="coin" style="float:right;font-size:16px;margin-right:56px"></span></h1><div class="sub">Al-Manhaj A2 · shahardan shaharga boramiz. Keyingi shahar 90% dan keyin ochiladi.</div><button class="big alt" style="margin:10px 0 0" onclick="startMix()"><i data-i="dice" data-s="20"></i> Aralash test (ochilgan shaharlar)</button><button class="ico" id="mu" style="margin-top:10px" onclick="S.mute=!S.mute;save();muI()" aria-label="Tovush"></button><div id="ac"></div><div id="mp"></div></div>
+
+<div id="learn" class="hide">
+  <div class="row"><button class="ico" onclick="toMap()" aria-label="Xarita"><i data-i="map"></i></button><div><h1 id="lt" style="margin:0"></h1><div class="sub">Har birini yodladim (yashil) yoki yodlamadim (qizil) deb belgilang. So‘zni bossangiz o‘qib beradi.</div></div></div>
+  <button class="big alt" style="margin:10px 0" onclick="openPh()"><i data-i="book" data-s="20"></i> Gaplar tarjimasi</button><div id="ll" style="margin-top:12px"></div>
+  <div class="cta"><button class="big" id="go" onclick="startPr()"></button></div>
+</div>
+
+<div id="prac" class="hide">
+  <div class="row"><b id="tm" style="min-width:52px">15:00</b><div class="bar" style="flex:1"><i id="tb"></i></div><span class="coin"></span></div>
+  <div id="pg" style="margin-top:12px"></div>
+  <div class="cta"><button class="big alt" onclick="startEx()">Sinov testi</button></div>
+</div>
+
+<div id="phs" class="hide"><div class="row"><button class="ico" onclick="show('learn')" aria-label="Orqaga"><i data-i="left"></i></button><h1 style="margin:0">Birikmalar tarjimasi</h1></div><div class="sub" style="margin:6px 0 10px">Birikmani bossangiz o‘qib beradi va so‘zma-so‘z tarjimasi chiqadi.</div><div id="pl"></div></div>
+
+<div id="exam" class="hide">
+  <div class="row"><span id="en" class="sub"></span><div class="bar" style="flex:1"><i id="eb"></i></div><span class="coin"></span></div>
+  <div class="card"><div class="ar" id="eq" style="font-size:36px"></div></div>
+  <div id="eo"></div>
+</div>
+
+<div id="res" class="hide">
+  <div class="card"><div id="ri" style="color:var(--pri);height:64px"></div><div class="big2" id="rp"></div><div id="rm" style="margin-top:6px"></div></div>
+  <div id="rb"></div>
+</div>
+</main>
+<script>const D=[
+["1","الصداقة","Do‘stlik",8,
+"الإِعْجابُ=yoqtirish, like|المَتْحَفُ=muzey|تَواصُلٌ=aloqa, muloqot|حَجَزَ=band qildi (bron)|المُشارَكَةُ=qatnashish, ulashish|يُزْعِجُ=bezovta qiladi|أَتَحَمَّلُ=chidayman|أَخْسَرُ=yutqazaman|التَّعْليقُ=izoh (komment)|مُشْرِفٌ=nazoratchi, rahbar",
+"مَوْقِعُ التَّواصُلِ الاجْتِماعِيِّ=Ijtimoiy tarmoq sayti=مَوْقِعُ:sayt/التَّواصُلِ:aloqa/الاجْتِماعِيِّ:ijtimoiy|كُلُّ شَيْءٍ عَلى ما يُرامُ=Hammasi joyida=كُلُّ:har/شَيْءٍ:narsa/عَلى:…da/ما:nima/يُرامُ:istaladi|يُزْعِجُني=Meni bezovta qiladi=يُزْعِجُ:bezovta qiladi/ـني:meni|تَدْفَعُ النُّقودَ=Pul to‘laysan=تَدْفَعُ:to‘laysan/النُّقودَ:pullar|أَراكَ لاحِقًا=Keyinroq ko‘rishamiz=أَراكَ:seni ko‘raman/لاحِقًا:keyinroq|هَوِّنْ عَلَيْكَ=Xafa bo‘lma, o‘zingni bos=هَوِّنْ:yengil ol/عَلَيْكَ:o‘zingga"],
+["2","الاحتفال والمناسبات","Bayram va tadbirlar",26,
+"نجاح=muvaffaqiyat|جهد=harakat, kuch|انتهاء=tugash|يكمل=davom ettiradi, to‘ldiradi|تجهيز=tayyorlash|حفل زفاف=to‘y marosimi|انتبه=e’tibor ber|الزينة=bezak|هدية=sovg‘a|استقبال=kutib olish",
+"أحلى من العسل=Asaldan shirin=أحلى:shirinroq/من:…dan/العسل:asal|يوفق بين=O‘rtasini yarashtiradi=يوفق:yarashtiradi/بين:orasi|بمجرد أن=…ishi bilanoq=بمجرد:shunchaki/أن:ki|لكل حادثة حديث=Har voqeaning o‘z gapi bor=لكل:har bir/حادثة:voqea/حديث:gap|فارغو الأيدي=Quruq qo‘l=فارغو:bo‘sh/الأيدي:qo‘llar|تكاليف الزواج=To‘y xarajatlari=تكاليف:xarajatlar/الزواج:nikoh|ما زال=Hali ham=ما:inkor/زال:yo‘qoldi|مبارك النجاح=Muvaffaqiyat muborak=مبارك:muborak/النجاح:muvaffaqiyat"],
+["3","البحث عن شقة","Kvartira izlash",44,
+"حجز=bron|شرفة=balkon|احمل=ko‘tar, olib bor|إحضار=olib kelish|استمارة=anketa|يخفض=pasaytiradi|مرهق=charchagan|مواصفات=xususiyatlar|وجد=topdi|أثاث=mebel",
+"موظف الاستقبال=Qabulxona xodimi=موظف:xodim/الاستقبال:qabul|تطل على=…ga qaraydi (ko‘rinish)=تطل:qaraydi/على:ustiga|عقد الشقة=Kvartira shartnomasi=عقد:shartnoma/الشقة:kvartira|خدمة التوصيل=Yetkazib berish xizmati=خدمة:xizmat/التوصيل:yetkazish|على بركة الله=Alloh nomi bilan=على:ustida/بركة:baraka/الله:Alloh|لا شكر على واجب=Arzimaydi=لا:yo‘q/شكر:minnatdorchilik/على:uchun/واجب:burch|طابت ليلتك=Xayrli tun=طابت:yaxshi bo‘lsin/ليلتك:kechang|وقتما تحب=Xohlagan vaqtingda=وقتما:qachon/تحب:yoqtirasan|مبارك عليكم=Muborak bo‘lsin=مبارك:muborak/عليكم:sizlarga|تحت أمرك=Xizmatingizga tayyorman=تحت:ostida/أمرك:amring"],
+["4","الطقس والملابس","Ob-havo va kiyim",62,
+"حار=issiq|بارد=sovuq|مثلج=qorli|ممطر=yomg‘irli|متقلب=o‘zgaruvchan|تستعد=tayyorlanasan|معتدل=mo‘tadil|مشمس=quyoshli|معطف=palto|ارتداء=kiyish|أفسد=buzdi|تنسى=unutasan",
+"زخات المطر=Yomg‘ir shitirlashi=زخات:tomchilar/المطر:yomg‘ir|الاهتمام بـ=…ga e’tibor=الاهتمام:e’tibor/بـ:bilan|رابطة عنق=Galstuk=رابطة:bog‘ich/عنق:bo‘yin|الملابس القطنية=Paxta kiyimlar=الملابس:kiyimlar/القطنية:paxtali|ينصح بـ=…ni tavsiya qiladi=ينصح:maslahat beradi/بـ:bilan|ننتقل إلى=…ga o‘tamiz=ننتقل:o‘tamiz/إلى:ga|نشرة الأخبار=Yangiliklar dasturi=نشرة:byulleten/الأخبار:yangiliklar|مقابلة عمل=Ish suhbati=مقابلة:suhbat/عمل:ish"],
+["5","البيع والشراء","Savdo",80,
+"تخفيضات=chegirmalar|أنواع=turlar|أسعار=narxlar|بضائع=tovarlar|يقيس=o‘lchaydi|القطن=paxta|تفسد=buziladi|واسع=keng|ضيق=tor|يبدأ ≠ ينتهي=boshlanadi ≠ tugaydi",
+"على غير العادة=Odatdagidan farqli=على:ustida/غير:boshqa/العادة:odat|غرفة تبديل الملابس=Kiyim almashtirish xonasi=غرفة:xona/تبديل:almashtirish/الملابس:kiyimlar|فرصة لن تعوض=Qaytib kelmas imkoniyat=فرصة:imkoniyat/لن:hech/تعوض:o‘rni to‘ladi|لا تكفي=Yetarli emas=لا:yo‘q/تكفي:yetadi|اللحوم المثلجة=Muzlatilgan go‘sht=اللحوم:go‘shtlar/المثلجة:muzlatilgan|من أجل ذلك=Shu sababli=من:dan/أجل:sabab/ذلك:shu"],
+["6","اعتن بنفسك","O‘zingga qara",98,
+"تؤذي=og‘ritadi|صداع=bosh og‘rig‘i|أصابتني=meni tutdi|يكره=yomon ko‘radi|مسكنات=og‘riq qoldiruvchilar|يفحص=tekshiradi|خاصة=ayniqsa|الراحة=dam|باستمرار=doimo|استلقى=yotdi",
+"أقراص مسكنة=Og‘riq qoldiruvchi tabletkalar=أقراص:tabletkalar/مسكنة:og‘riq qoldiruvchi|بالرغم من=…ga qaramay=بالرغم:qaramay/من:dan|يساعد على=…ga yordam beradi=يساعد:yordam beradi/على:ga|وصفة علاجية=Dori retsepti=وصفة:retsept/علاجية:davolovchi|عصائر معلبة=Konserva sharbatlar=عصائر:sharbatlar/معلبة:bankadagi|أنصحك بـ=Senga …ni maslahat beraman=أنصحك:maslahat beraman/بـ:bilan|أريد أي شيء=Istalgan narsani xohlayman=أريد:xohlayman/أي:har qanday/شيء:narsa|مواد حافظة=Konservantlar=مواد:moddalar/حافظة:saqlovchi|تحتوي على=…ni o‘z ichiga oladi=تحتوي:o‘z ichiga oladi/على:ni|مياه غازية=Gazlangan suv=مياه:suv/غازية:gazli"],
+["7","البحث عن عمل","Ish izlash",114,
+"تنشر=e’lon qiladi|أتحمل=chidayman|يناسب=mos keladi|تغير=o‘zgartirasan|تترك=tashlab ketasan|يحدد=belgilaydi|المتوقع=kutilgan|أتصفح=ko‘rib chiqaman|يكفي=yetadi|تستمر=davom etadi",
+"سنوات الخبرة=Tajriba yillari=سنوات:yillar/الخبرة:tajriba|عفا عليه الزمن=Eskirgan=عفا:o‘chdi/عليه:unga/الزمن:zamon|فرصة عمل=Ish imkoniyati=فرصة:imkoniyat/عمل:ish|مختصة بـ=…ga ixtisoslashgan=مختصة:ixtisoslashgan/بـ:bilan|يتراوح بين=…orasida o‘zgaradi=يتراوح:o‘zgaradi/بين:orasi|وسائل التواصل الاجتماعي=Ijtimoiy tarmoqlar=وسائل:vositalar/التواصل:aloqa/الاجتماعي:ijtimoiy"],
+["8","الأطعمة الجاهزة","Tayyor ovqatlar",132,
+"المقبلات=ishtaha ochar taomlar|لذيذ=mazali|علبة=quti, banka|الحساب=hisob|جاهز=tayyor|يأتي=keladi|يمزح=hazillashadi|يجوع=ochiqadi|يجتمع=yig‘iladi|يستغرق=vaqt oladi",
+"مياه غازية=Gazlangan suv=مياه:suv/غازية:gazli|ضارة بـ=…ga zararli=ضارة:zararli/بـ:bilan|أطعمة سريعة=Tez tayyor ovqatlar=أطعمة:taomlar/سريعة:tez|مليئة بـ=…ga to‘la=مليئة:to‘la/بـ:bilan|يؤدي إلى=…ga olib keladi=يؤدي:olib keladi/إلى:ga"],
+["9","أماكن تاريخية","Tarixiy joylar",148,
+"بني=qurildi|مزين=bezatilgan|تماثيل=haykallar|رحلة=sayohat|سائح=turist|تحمي=himoya qiladi|يعتقد=ishonadi|يشبه=o‘xshaydi|مجاورة=qo‘shni, yonma-yon|يستعمل=ishlatadi",
+"الحدائق المعلقة=Osma bog‘lar=الحدائق:bog‘lar/المعلقة:osilgan|عجائب الدنيا السبع=Dunyoning yetti mo‘jizasi=عجائب:mo‘jizalar/الدنيا:dunyo/السبع:yetti|مليئة بـ=…ga to‘la=مليئة:to‘la/بـ:bilan|تعد من=…dan hisoblanadi=تعد:hisoblanadi/من:dan|تقريبا من=…ga yaqin=تقريبا:taxminan/من:dan|من المعروف أن=Ma’lumki, …=من:dan/المعروف:ma’lum/أن:ki"],
+["10","في الطريق","Yo‘lda",166,
+"مواصلات=transport|تائه=adashgan|نتقابل=uchrashamiz|نسي=unutdi|صعد=chiqdi|المقابل=qarshi tomon|عنوان=manzil|يعبر=kesib o‘tadi|إصلاح=ta’mirlash|محطة=bekat",
+"قطار الأنفاق=Metro=قطار:poyezd/الأنفاق:tunnellar|بطاقة المواصلات=Transport kartasi=بطاقة:karta/المواصلات:transport|منذ زمن طويل=Uzoq vaqtdan beri=منذ:beri/زمن:vaqt/طويل:uzun|الاتجاه المعاكس=Teskari yo‘nalish=الاتجاه:yo‘nalish/المعاكس:teskari|خرائط جوجل=Google xaritalar=خرائط:xaritalar/جوجل:Google|ضل الطريق=Yo‘ldan adashdi=ضل:adashdi/الطريق:yo‘l"],
+["11","شخصيات إسلامية","Islomiy shaxslar",180,
+"يقنع=ishontiradi|حلقة=davra, dars halqasi|مذهب=mazhab|تحمل=chidadi|ابتكر=yangilik yaratdi|أداء=ijro, ado etish|رعاية=g‘amxo‘rlik|تشجيع=rag‘batlantirish|نشأ=o‘sdi|جراحة=jarrohlik",
+"التحق بـ=…ga kirdi=التحق:qo‘shildi/بـ:ga|تتلمذ على=…dan o‘qidi=تتلمذ:shogird bo‘ldi/على:ustida|مشهورا بـ=…bilan mashhur=مشهورا:mashhur/بـ:bilan|توجه إلى=…ga yo‘l oldi=توجه:yo‘nalgan/إلى:ga|نشأ في=…da o‘sdi=نشأ:o‘sdi/في:da|من الأفضل أن=…yaxshiroq=من:dan/الأفضل:eng yaxshi/أن:ki"],
+["12","العالم من حولنا","Atrofimizdagi olam",198,
+"أجنحة=qanotlar|أليفة=uy hayvoni, ovsar|يمضغ=chaynaydi|حنون=mehribon|تمييز=farqlash|الغابة=o‘rmon|مفترسة=yirtqich|العشب=o‘t|الركض=yugurish|صوف=jun",
+"ترطيب الحرارة=Haroratni mo‘tadillashtirish=ترطيب:namlash/الحرارة:harorat|حاسة شم=Hid bilish sezgisi=حاسة:sezgi/شم:hidlash|يعتمد على=…ga tayanadi=يعتمد:tayanadi/على:ga|يتغذى على=…bilan oziqlanadi=يتغذى:oziqlanadi/على:bilan|أمور الحياة=Hayot ishlari=أمور:ishlar/الحياة:hayot|العديد من=Ko‘plab=العديد:ko‘p/من:dan"]
+];
+const $=id=>document.getElementById(id);
+const P={dome:'<path d="M5 20v-6c0-4 3-7 7-7s7 3 7 7v6z"/><path d="M12 7V3.5M10.5 5h3M2.5 20h19M9.5 20v-3a2.5 2.5 0 015 0v3"/>',
+lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+seal:'<circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3 3 6-6.5"/>',
+moon:'<path d="M20 14.5A8.5 8.5 0 1110 4a7 7 0 0010 10.5z" fill="currentColor" stroke="none"/>',
+coin:'<circle cx="12" cy="12" r="9" fill="#e0aa3e" stroke="#8a5a14" stroke-width="1.5"/><circle cx="12" cy="12" r="5.5" stroke="#8a5a14" stroke-width="1.2"/><path d="M12 9.3v5.4M9.3 12h5.4" stroke="#8a5a14" stroke-width="1.2"/>',
+trophy:'<path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3M12 14v4M8.5 20h7"/>',
+medal:'<circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 9.5L6 3h4l2 4M15.5 9.5L18 3h-4l-2 4M12 12v5"/>',
+hundred:'<circle cx="12" cy="12" r="9.5"/><text x="12" y="15.2" font-size="8.2" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="system-ui,sans-serif">100</text>',
+crown:'<path d="M3 18l1.5-10 5 5L12 6l2.5 7 5-5L21 18zM3 21h18"/>',
+map:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+spk:'<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a8 8 0 010 11"/>',
+mute:'<path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/>',
+check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',cross:'<path d="M6 6l12 12M18 6L6 18"/>',
+book:'<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5zM12 6v13.5"/>',
+dice:'<rect x="4" y="4" width="16" height="16" rx="3.5"/><g fill="currentColor" stroke="none"><circle cx="8.5" cy="8.5" r="1.3"/><circle cx="15.5" cy="8.5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="8.5" cy="15.5" r="1.3"/><circle cx="15.5" cy="15.5" r="1.3"/></g>',
+left:'<path d="M19 12H5M11 6l-6 6 6 6"/>'};
+const ic=(n,s=22)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-.2em;flex:none">${P[n]}</svg>`;
+function hy(){document.querySelectorAll("[data-i]").forEach(e=>e.innerHTML=ic(e.dataset.i,+e.dataset.s||22));
+ let r="";for(let i=0;i<16;i++){const a=i*Math.PI/8,l=i%2?6:10;r+=`<line x1="${50+Math.cos(a)*24}" y1="${50+Math.sin(a)*24}" x2="${50+Math.cos(a)*(24+l)}" y2="${50+Math.sin(a)*(24+l)}"/>`}$("rays").innerHTML=r;
+ let h="";for(let i=0;i<36;i++){const z=1+Math.random()*2.6;h+=`<i style="top:${(18+Math.random()*78).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;animation-duration:${(6+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*12).toFixed(1)}s;--dy:${(Math.random()*60-20).toFixed(0)}px"></i>`}
+ for(let i=0;i<6;i++)h+=`<b style="top:${(25+Math.random()*68).toFixed(0)}%;animation-duration:${(5+Math.random()*5).toFixed(1)}s;animation-delay:-${(Math.random()*6).toFixed(1)}s"></b>`;$("wd").innerHTML=h}
+const norm=s=>s.replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").replace(/\s+/g,"");
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+const shuf=a=>[...a].sort(()=>Math.random()-.5);
+let S={open:1,best:{},known:{},coins:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem("mh2")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("mh2",JSON.stringify(S))}catch(e){}};
+const updCo=()=>document.querySelectorAll(".coin").forEach(e=>e.innerHTML=ic("coin",16)+" "+(S.coins||0));
+const coin=n=>{S.coins=(S.coins||0)+n;save();updCo()};
+const nd=()=>Object.values(S.best).filter(v=>v>=90).length;
+const ACH=[["medal","Birinchi shahar",()=>(S.best[1]||0)>=90],["hundred","Mukammal sinov (100%)",()=>Object.values(S.best).some(v=>v>=100)],["coin","100 ta tanga",()=>(S.coins||0)>=100],["dome","6 ta shahar",()=>nd()>=6],["crown","Karvonboshi: 12 shahar",()=>nd()>=12]];
+let PH=[],mix=false,AC;
+const muI=()=>{$("mu").innerHTML=ic(S.mute?"mute":"spk")};
+function snd(t){if(S.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const q={ok:[[660,.1],[880,.15]],bad:[[200,.3]],win:[[523,.12],[659,.12],[784,.12],[1046,.35]]}[t];let at=AC.currentTime;q.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type=t==="bad"?"sawtooth":"sine";g.gain.setValueAtTime(.15,at);g.gain.exponentialRampToValueAtTime(.001,at+d);o.connect(g);g.connect(AC.destination);o.start(at);o.stop(at+d);at+=d})}catch(e){}}
+function startMix(){mix=true;items=[];D.slice(0,S.open).forEach(u=>items.push(...u[4].split("|").map(s=>s.split("=")),...u[5].split("|").map(s=>{const a=s.split("=");return [a[0],a[1]]})));show("exam");ex={q:shuf(items.map((_,k)=>k)).slice(0,20),i:0,ok:0};exq()}
+function openPh(){$("pl").innerHTML=PH.map((p,k)=>`<div class="li" style="display:block"><div class="t" onclick="say(PH[${k}][0]);this.nextElementSibling.classList.toggle('hide')"><div class="ar">${p[0]}</div><div class="u">${p[1]}</div></div><div class="ltr hide" style="margin-top:8px">${p[2].map(c=>`<div class="lt" style="height:auto;padding:4px 8px;text-align:center"><div>${c[0]}</div><div style="font:12px system-ui;color:var(--mut);direction:ltr">${c[1]}</div></div>`).join("")}</div></div>`).join("");show("phs")}
+let cu=0,items=[],K={},sc={},pool=[],tp,te,tx,deadline=0,ex={};
+function stopT(){clearInterval(tp);clearInterval(te);clearTimeout(tx);try{speechSynthesis.cancel()}catch(e){}}
+function show(id){stopT();["map","learn","prac","exam","res","phs"].forEach(k=>$(k).classList.toggle("hide",k!==id));scrollTo(0,0)}
+function toMap(){show("map");updCo();muI();
+ $("ac").innerHTML="<div class='row' style='flex-wrap:wrap;margin-top:10px'>"+ACH.map(a=>`<span class='nm' style='display:inline-flex;align-items:center;gap:6px;color:var(--pri);${a[2]()?"":"opacity:.35"}'>${ic(a[0],18)} <small style='display:inline;color:var(--tx)'>${a[1]}</small></span>`).join("")+"</div>";$("mp").innerHTML=D.map((u,i)=>{const n=i+1,lock=n>S.open,done=(S.best[n]||0)>=90;
+ return `<div class="stop ${i%2?"r":""}"><button class="city ${lock?"lock":done?"done":"cur"}" ${lock?"disabled":`onclick="openU(${i})"`}><span>${ic(lock?"lock":done?"seal":"dome",28)}</span><b>${n}</b>${n===S.open&&!done?'<span class="camel">'+ic("moon",18)+'</span>':""}</button><div class="nm"><span class="ar">${u[1]}</span><small>${u[2]}${S.best[n]!=null?" · eng yaxshi "+S.best[n]+"%":""}</small></div></div>`}).join("")}
+function openU(i){cu=i;const u=D[i];
+ items=[...u[4].split("|").map(s=>s.split("=")),...u[5].split("|").map(s=>{const a=s.split("=");return [a[0],a[1]]})];
+ PH=u[5].split("|").map(s=>{const a=s.split("=");return [a[0],a[1],(a[2]||"").split("/").map(x=>x.split(":"))]});K=S.known[i+1]||{};$("lt").textContent=(i+1)+"-shahar: "+u[2];
+ $("ll").innerHTML=items.map((it,k)=>`<div class="li"><div class="t" onclick="say(items[${k}][0])"><div class="ar">${it[0]}</div><div class="u">${it[1]}</div></div><button class="kb y" id="y${k}" onclick="mark(${k},1)">${ic("check",22)}</button><button class="kb n" id="n${k}" onclick="mark(${k},0)">${ic("cross",22)}</button></div>`).join("");
+ items.forEach((_,k)=>paint(k));cnt();show("learn")}
+function paint(k){$("y"+k).classList.toggle("on",K[k]===1);$("n"+k).classList.toggle("on",K[k]===0)}
+function mark(k,v){K[k]=v;S.known[cu+1]=K;save();paint(k);cnt()}
+function cnt(){const n=items.filter((_,k)=>K[k]!==1).length;$("go").textContent=n?`Mashqni boshlash (${n} ta so‘z)`:"Hammasini yodladim — sinovga!"}
+function startPr(){pool=items.map((_,k)=>k).filter(k=>K[k]!==1);if(!pool.length)return startEx();
+ sc={};pool.forEach(k=>sc[k]=0);deadline=Date.now()+15*60000;show("prac");
+ tp=setInterval(()=>{const r=Math.max(0,deadline-Date.now());$("tm").textContent=Math.floor(r/60000)+":"+String(Math.floor(r/1000)%60).padStart(2,"0");$("tb").style.width=(r/9e5*100)+"%";if(!r)startEx()},500);step()}
+const adj=(k,ok)=>{if(sc[k]!=null){sc[k]=Math.max(0,sc[k]+(ok?1:-1));if(ok)coin(1)}};
+function pickK(n){const a=[...pool].sort((x,y)=>sc[x]+Math.random()*1.5-sc[y]-Math.random()*1.5).slice(0,n);
+ if(a.length<n)a.push(...shuf(items.map((_,k)=>k).filter(k=>!a.includes(k))).slice(0,n-a.length));return a}
+function step(){const m=["match","build","tf"][Math.floor(Math.random()*3)];
+ if(m==="match")mMatch();else if(m==="build")mBuild();else mTF()}
+function mMatch(){const p=pickK(4),L=shuf(p),R=shuf(p);let a=null,m=0;const bad=new Set();
+ $("pg").innerHTML=`<div class="sub" style="margin-bottom:8px">Juftlarini toping: arabcha so‘z va tarjimasi</div><div class="mt"><div id="ml">${L.map(k=>`<button class="mb ar" data-k="${k}">${items[k][0]}</button>`).join("")}</div><div id="mr">${R.map(k=>`<button class="mb" data-k="${k}">${items[k][1]}</button>`).join("")}</div></div>`;
+ document.querySelectorAll("#ml .mb").forEach(b=>b.onclick=()=>{if(b.disabled)return;document.querySelectorAll("#ml .mb").forEach(x=>x.classList.remove("sel"));a=b;b.classList.add("sel");say(items[b.dataset.k][0])});
+ document.querySelectorAll("#mr .mb").forEach(b=>b.onclick=()=>{if(!a||b.disabled)return;
+  if(a.dataset.k===b.dataset.k){snd("ok");[a,b].forEach(x=>{x.classList.remove("sel");x.classList.add("ok");x.disabled=true});a=null;if(++m===4){p.forEach(k=>adj(k,!bad.has(k)));tx=setTimeout(step,700)}}
+  else{snd("bad");bad.add(a.dataset.k*1);bad.add(b.dataset.k*1);const x=a;a=null;[x,b].forEach(y=>y.classList.add("bad"));setTimeout(()=>[x,b].forEach(y=>y.classList.remove("bad","sel")),400)}})}
+function mBuild(){const c=pickK(8).filter(k=>/^[\u0621-\u064A]{3,9}$/.test(norm(items[k][0])));if(!c.length)return mTF();
+ const k=c[0],ans=norm(items[k][0]);let got="";
+ $("pg").innerHTML=`<div class="sub">Harflardan so‘zni yig‘ing</div><div class="card"><b>${items[k][1]}</b> <button class="ico" onclick="say(items[${k}][0])" style="margin-left:8px">${ic("spk")}</button></div><div class="slot ar" id="sl"></div><div class="ltr" id="lr">${shuf([...ans]).map(ch=>`<button class="lt">${ch}</button>`).join("")}</div><button class="big alt" id="cl">Tozalash</button>`;
+ const bs=[...document.querySelectorAll(".lt")];
+ bs.forEach(b=>b.onclick=()=>{got+=b.textContent;b.disabled=true;$("sl").textContent=got;
+  if(got.length===ans.length){const ok=got===ans;snd(ok?"ok":"bad");$("sl").classList.add(ok?"ok":"bad");adj(k,ok);if(!ok)$("sl").textContent=items[k][0];else say(items[k][0]);tx=setTimeout(step,ok?800:1500)}});
+ $("cl").onclick=()=>{got="";$("sl").textContent="";$("sl").className="slot ar";bs.forEach(b=>b.disabled=false)}}
+function mTF(){const k=pickK(1)[0],t=Math.random()<.5;const o=t?items[k][1]:shuf(items.filter(x=>x[1]!==items[k][1]))[0][1];
+ $("pg").innerHTML=`<div class="sub">Tarjima to‘g‘rimi?</div><div class="card"><div class="ar" style="font-size:34px">${items[k][0]}</div><div style="font-size:19px;margin-top:6px">${o}</div></div><button class="opt" data-v="1">To‘g‘ri</button><button class="opt" data-v="0">Noto‘g‘ri</button>`;
+ say(items[k][0]);let d=false;document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(d)return;d=true;const ok=(b.dataset.v==="1")===t;snd(ok?"ok":"bad");b.classList.add(ok?"ok":"bad");adj(k,ok);tx=setTimeout(step,ok?600:1200)})}
+function startEx(){mix=false;show("exam");ex={q:shuf(items.map((_,k)=>k)),i:0,ok:0};exq()}
+function exq(){const k=ex.q[ex.i];$("en").textContent=(ex.i+1)+"/"+ex.q.length;$("eq").textContent=items[k][0];say(items[k][0]);
+ const o=shuf([items[k][1],...shuf(items.filter(x=>x[1]!==items[k][1])).slice(0,3).map(x=>x[1])]);
+ $("eo").innerHTML=o.map(t=>`<button class="opt">${t}</button>`).join("");let d=false;
+ const fin=(b)=>{if(d)return;d=true;clearTimeout(tx);const ok=b&&b.textContent===items[k][1];snd(ok?"ok":"bad");if(ok){ex.ok++;coin(2)}else if(!mix){K[k]=0;S.known[cu+1]=K;save()}
+  if(b)b.classList.add(ok?"ok":"bad");if(!ok)[...document.querySelectorAll(".opt")].find(x=>x.textContent===items[k][1]).classList.add("ok");
+  tx=setTimeout(()=>{ex.i++;ex.i>=ex.q.length?exEnd():exq()},ok?600:1200)};
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>fin(b));
+ const bar=$("eb");bar.style.transition="none";bar.style.width="100%";void bar.offsetWidth;bar.style.transition="width 10s linear";bar.style.width="0%";
+ tx=setTimeout(()=>fin(null),10000)}
+function exEnd(){stopT();
+ if(mix){const p=Math.round(ex.ok/ex.q.length*100);show("res");$("ri").innerHTML=ic("dice",60);$("rp").textContent=p+"%";$("rm").textContent="Aralash test natijasi (ochilgan shaharlar so‘zlari).";snd(p>=90?"win":"ok");$("rb").innerHTML=`<button class="big" onclick="startMix()">Yana aralash test</button><button class="big alt" onclick="toMap()">Xaritaga qaytish</button>`;return}const n=cu+1,p=Math.round(ex.ok/ex.q.length*100),pass=p>=90,b4=ACH.map(a=>a[2]()),first=pass&&(S.best[n]||0)<90;if(first)coin(50);
+ S.best[n]=Math.max(S.best[n]||0,p);if(pass&&S.open===n&&n<12)S.open=n+1;save();const nw=ACH.filter((a,i)=>!b4[i]&&a[2]());show("res");
+ $("ri").innerHTML=ic(pass?"trophy":"dome",60);snd(pass?"win":"bad");$("rp").textContent=p+"%";
+ $("rm").textContent=pass?(n<12?"Zo‘r! Karvon keyingi shaharga yo‘l oldi.":"Siz hamma shaharlarni bosib o‘tdingiz!"):"Yodlash darajasi 90% dan past. Yana mashq qilib, qayta urinib ko‘ring.";
+ $("rm").textContent+=(first?" +50 tanga.":"")+(p<100?" Xato qilgan so‘zlar keyingi mashqqa qo‘shildi.":"")+(nw.length?" Yangi yutuq: "+nw.map(a=>a[1]).join(", ")+"!":"");updCo();
+ $("rb").innerHTML=(pass&&n<12?`<button class="big" onclick="openU(${n})">Keyingi shahar</button>`:`<button class="big" onclick="openU(${cu})">Qayta mashq qilish</button><button class="big alt" onclick="startEx()">Sinovni qayta topshirish</button>`)+`<button class="big alt" onclick="toMap()">Xaritaga qaytish</button>`}
+hy();toMap();
+</script></body></html>
